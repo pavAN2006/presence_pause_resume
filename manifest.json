@@ -1,0 +1,44 @@
+{
+  "manifest_version": 3,
+  "name": "Presence Bot",
+  "version": "1.0.0",
+  "description": "Automatically pause/resume media when you leave or return",
+  "permissions": [
+    "storage",
+    "notifications",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "https://www.youtube.com/*",
+    "https://music.youtube.com/*",
+    "https://www.netflix.com/*",
+    "https://www.twitch.tv/*",
+    "https://open.spotify.com/*",
+    "*://*/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.youtube.com/*",
+        "https://music.youtube.com/*",
+        "https://www.netflix.com/*",
+        "https://www.twitch.tv/*",
+        "https://open.spotify.com/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["detector.html"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}
